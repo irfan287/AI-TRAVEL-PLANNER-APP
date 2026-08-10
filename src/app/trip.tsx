@@ -1,12 +1,14 @@
 import { useLocalSearchParams } from "expo-router";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { useEffect, useState } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { generateTripPlan } from "../services/gemini";
+import type { Trip as TripType } from "../types/trip";
 
 import DayPlanCard from "../components/DayPlanCard";
 import HeroBanner from "../components/HeroBanner";
 import HotelCard from "../components/HotelCard";
 import RestaurantCard from "../components/RestaurantCard";
 import TripSummaryCard from "../components/TripSummaryCard";
-import { dummyTrip } from "../services/tripData";
 
 export default function Trip() {
   const params = useLocalSearchParams();
@@ -17,10 +19,61 @@ export default function Trip() {
   const endDate = String(params.endDate ?? "");
   const budget = String(params.budget ?? "");
 
-  const trip = dummyTrip;
+  const [trip, setTrip] = useState<TripType | null>(null);
+  useEffect(() => {
+    async function loadTrip() {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const generatedTrip = await generateTripPlan(
+          destination,
+          startDate,
+          endDate,
+          travelers,
+          budget,
+        );
+
+        setTrip(generatedTrip);
+      } catch (error) {
+        console.error("Trip Loading Error:", error);
+        setError("Unable to generate trip plan.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadTrip();
+  }, [destination, startDate, endDate, travelers, budget]);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const dates = `${startDate} - ${endDate}`;
 
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
+          <Text>Generating your trip...</Text>
+        </View>
+      </View>
+    );
+  }
+
+  if (error || !trip) {
+    return (
+      <View style={styles.container}>
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
+          <Text>{error ?? "Trip could not be generated."}</Text>
+        </View>
+      </View>
+    );
+  }
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       <HeroBanner

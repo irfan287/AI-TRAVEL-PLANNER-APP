@@ -1,3 +1,17 @@
+export interface TripSummary {
+  destination: string;
+  startDate: string;
+  endDate: string;
+  travelers: string;
+  budget: string;
+  bannerImage: string;
+}
+
+export interface Weather {
+  summary: string;
+  advice: string;
+}
+
 export interface Hotel {
   name: string;
   rating: number;
@@ -26,12 +40,9 @@ export interface Trip {
   endDate: string;
   travelers: string;
   budget: string;
-
   bannerImage: string;
 
   hotels: Hotel[];
-
   restaurants: Restaurant[];
-
   itinerary: DayPlan[];
 }
