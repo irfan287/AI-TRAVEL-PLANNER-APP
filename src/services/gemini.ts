@@ -186,9 +186,17 @@ Do not return explanations outside the JSON.
 Do not add extra fields.
 
 For hotels and restaurants:
-- Provide useful recommendations.
+- Provide at least 5 hotel recommendations.
+- Provide at least 5 restaurant recommendations.
+- Recommendations must be relevant to the user's destination, traveller type and budget.
+- Prefer well-known, suitable and varied options rather than repeating the same type of place.
 - Ratings should be realistic estimates only.
 - Prices should be approximate.
+- Currency rule is mandatory:
+  - If the destination is in India, all hotel and restaurant prices must be expressed in Indian Rupees (₹ / INR).
+  - If the destination is outside India, all hotel and restaurant prices must be expressed in US Dollars ($ / USD).
+  - Do not use any other currency.
+  - Keep the currency consistent across all hotel and restaurant recommendations.
 - Do not claim that a booking has been made.
 
 For itinerary:

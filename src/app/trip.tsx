@@ -91,21 +91,41 @@ export default function Trip() {
         budget={budget}
       />
 
-      <HotelCard
-        image={trip.hotels[0].image}
-        name={trip.hotels[0].name}
-        rating={trip.hotels[0].rating.toString()}
-        price={trip.hotels[0].price}
-        address={trip.hotels[0].address}
-      />
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: 16 }}
+      >
+        {trip.hotels.map((hotel, index) => (
+          <View key={`${hotel.name}-${index}`} style={{ marginRight: 16 }}>
+            <HotelCard
+              image={hotel.image}
+              name={hotel.name}
+              rating={hotel.rating.toString()}
+              price={hotel.price}
+              address={hotel.address}
+            />
+          </View>
+        ))}
+      </ScrollView>
 
-      <RestaurantCard
-        image={trip.restaurants[0].image}
-        name={trip.restaurants[0].name}
-        cuisine={trip.restaurants[0].cuisine}
-        rating={trip.restaurants[0].rating.toString()}
-        price={trip.restaurants[0].price}
-      />
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: 16 }}
+      >
+        {trip.restaurants.map((restaurant, index) => (
+          <View key={`${restaurant.name}-${index}`} style={{ marginRight: 16 }}>
+            <RestaurantCard
+              image={restaurant.image}
+              name={restaurant.name}
+              cuisine={restaurant.cuisine}
+              rating={restaurant.rating.toString()}
+              price={restaurant.price}
+            />
+          </View>
+        ))}
+      </ScrollView>
 
       {trip.itinerary.map((item) => (
         <DayPlanCard
