@@ -42,3 +42,12 @@ example
 # generated native folders
 /ios
 /android
+
+# ADK backend
+adk-backend/.venv/
+adk-backend/.env
+adk-backend/.adk/
+adk-backend/__pycache__/
+adk-backend/**/__pycache__/
+
+adk-backend/src/adk_backend/.adk/

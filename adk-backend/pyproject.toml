@@ -1,0 +1,19 @@
+[project]
+name = "adk-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "irfan287", email = "92291337+irfan287@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "google-adk>=2.7.1",
+]
+
+[project.scripts]
+adk-backend = "adk_backend:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
