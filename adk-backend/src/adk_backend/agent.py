@@ -1,6 +1,6 @@
 from google.adk.agents import Agent
-
-
+from .capabilities import prepare_trip_request
+ 
 coordinator_agent = Agent(
     name="travel_planner_coordinator",
     model="gemini-3.6-flash",
@@ -11,7 +11,8 @@ coordinator_agent = Agent(
         "required to answer the request, and coordinate specialized agents "
         "when they are available. Do not implement specialized capabilities "
         "inside the coordinator."
-    ),
+     ),
+    tools=[prepare_trip_request],
 )
 
 
