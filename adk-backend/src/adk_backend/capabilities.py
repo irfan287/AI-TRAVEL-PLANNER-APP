@@ -112,3 +112,53 @@ def create_itinerary(
             "itinerary": itinerary,
         },
     }
+
+def create_budget(
+    destination: str,
+    travellers: int,
+    budget: str,
+) -> dict:
+    """Create a structured budget estimate for the requested destination."""
+
+    if not destination or not destination.strip():
+        return {
+            "status": "fallback",
+            "capability": "create_budget",
+            "message": "Destination is required to create a budget.",
+        }
+
+    if travellers < 1:
+        return {
+            "status": "fallback",
+            "capability": "create_budget",
+            "message": "Travellers must be at least 1.",
+        }
+
+    if not budget or not budget.strip():
+        return {
+            "status": "fallback",
+            "capability": "create_budget",
+            "message": "Budget information is required to create a budget.",
+        }
+
+    destination_name = destination.strip()
+    budget_level = budget.strip()
+
+    breakdown = {
+        "accommodation": f"Accommodation estimate for a {budget_level} budget in {destination_name}.",
+        "food": f"Food and dining estimate for {travellers} traveller(s) in {destination_name}.",
+        "transport": f"Local transportation estimate for {travellers} traveller(s).",
+        "activities": f"Activities and sightseeing estimate for {destination_name}.",
+        "miscellaneous": "Miscellaneous and contingency allowance.",
+    }
+
+    return {
+        "status": "success",
+        "capability": "create_budget",
+        "result": {
+            "destination": destination_name,
+            "travellers": travellers,
+            "budget": budget_level,
+            "breakdown": breakdown,
+        },
+    }
